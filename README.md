@@ -1,9 +1,9 @@
-# Tko je uzeo pehar?
+# Tko je pojeo zadnju palačinku?
 
 Obiteljska detektivska igra za djecu od otprilike 11 godina.
-Tko je uzeo pehar, čime i u kojoj sobi?
+Tko ju je pojeo, s kojim namazom i gdje?
 
-- `web/` - izgled igre
+- `web/` - izgled i mozak igre
 - `server/` - mrežne sobe
 - `tests/` - testovi
-- `docs/PLAN.md` - put razvoja
+- `docs/` - pravila i put razvoja
