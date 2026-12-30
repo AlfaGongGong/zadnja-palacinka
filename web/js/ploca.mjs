@@ -453,8 +453,12 @@ function crtaj(t = 0) {
     w.g.scale.y += ((ispred ? .14 : 1) - w.g.scale.y) * .15;
   }
   if (!mirno) rep.rotation.z = Math.sin(t / 160) * .5;
-  if (skok > 0) skok = Math.max(0, skok - .025);
-  rea.position.y = Math.sin(skok * Math.PI) * 30;
+  if (skok > 0) {
+    skok = Math.max(0, skok - .025);
+    rea.position.y = Math.sin(skok * Math.PI) * 30;
+  }
   R.render(S, C);
 }
 crtaj();
+
+export { S, C, R, X, Z, mat, mesh, ball, rea, zraka, pomak };

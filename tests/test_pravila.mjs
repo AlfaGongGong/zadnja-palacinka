@@ -42,3 +42,10 @@ import { POLJA, VRATA } from '../web/js/polja.mjs';
 assert.equal(POLJA.length, 56);
 assert.equal(POLJA.filter(p => p.vrata).length, Object.keys(VRATA).length);
 console.log('TEST POLJA OK');
+
+import { putovi } from '../web/js/polja.mjs';
+assert.equal(putovi('5,0', 1).size, 3);
+assert.ok(putovi('0,3', 12, new Set(), true).has('3,9'));
+assert.ok(!putovi('0,3', 12, new Set(), true).has('0,3'));
+assert.equal(putovi('0,3', 5, new Set(['0,3']), true).size, 0);
+console.log('TEST HODANJA OK');

@@ -34,7 +34,7 @@ const kocke = [0, 1].map(() => {
   return k;
 });
 
-let baca = false;
+let baca = false, zbroj = 0;
 function baci() {
   if (baca) return;
   baca = true;
@@ -63,8 +63,15 @@ function baci() {
     kr.render(scena, oko);
     if (u < 1) return requestAnimationFrame(korak);
     baca = false;
+    zbroj = plan[0].v + plan[1].v;
     el('zbroj').textContent = `${plan[0].v} + ${plan[1].v} = ${plan[0].v + plan[1].v} koraka`;
   })(start);
 }
 el('k').onclick = baci;
-el('ok').onclick = () => { if (!baca) el('pop').style.display = 'none'; };
+el('ok').onclick = () => {
+  if (baca) return;
+  el('pop').style.display = 'none';
+  if (!zbroj) return;
+  dispatchEvent(new CustomEvent('baceno', { detail: zbroj }));
+  zbroj = 0;
+};
