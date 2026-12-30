@@ -3,9 +3,9 @@ export const TKO = [
   { id: 'jasa', ime: 'Jasa', znak: '👨', opis: 'Kaže da samo provjerava je li tijesto uspjelo.' },
   { id: 'dani', ime: 'Dani', znak: '🧑', opis: 'Zna za svaku skrivenu policu sa slatkišima.' },
   { id: 'ira', ime: 'Ira', znak: '🧒', opis: 'Ima brkove od čokolade i savršen alibi.' },
-  { id: 'rea', ime: 'Rea', znak: '🍔', opis: 'Rado ću ti vratiti u utorak, ako mi sada daš jednu pljeskavicu.' },
+  { id: 'rea', ime: 'Rea', znak: '🐶', opis: 'Rado ću ti vratiti u utorak, ako mi sada daš jednu pljeskavicu.' },
   { id: 'josko', ime: 'Misteriozni komšija Joško', znak: '🔧', opis: 'Opet imam belaj s vodom, curi li kod vas?' },
-  { id: 'macak', ime: 'Mačak Brkica', znak: '🐱', opis: 'Ima nešto ljepljivo na brkovima.' }
+  { id: 'sesti', ime: 'Šesti igrač', znak: '❓', opis: 'Još se ne zna tko je.' }
 ];
 export const NAMAZ = [
   { id: 'cokolada', ime: 'Čokoladni namaz', znak: '🍫' },

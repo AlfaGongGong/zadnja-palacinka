@@ -132,31 +132,40 @@ for (const i of [0, 1, 2]) {
 }
 ball(3.5, 0x8a3b12, px - 3, 13, pz);
 
-// Mačak Brkica
-const macak = new THREE.Group();
-macak.position.set(X(185), 0, Z(215));
-S.add(macak);
-const N = 0xff922b;
-ball(14, N, 0, 14, 0, macak).scale.set(1, 1, 1.25);
+// Rea, američki stafford
+const rea = new THREE.Group();
+rea.position.set(X(185), 0, Z(215));
+S.add(rea);
+const CRNA = 0x1f1b1a, BIJELA = 0xf7f4ee;
+ball(13, CRNA, 0, 17, -5, rea).scale.set(1, 1, 1.35);
+ball(10, BIJELA, 0, 17, 7, rea).scale.set(1, 1.15, .8);
 const glava = new THREE.Group();
-glava.position.set(0, 32, 12);
-macak.add(glava);
-ball(11, N, 0, 0, 0, glava);
-ball(5, 0xfff4e6, 0, -4, 8, glava);
-ball(1.6, 0xe64980, 0, -2, 13, glava);
+glava.position.set(0, 35, 11);
+rea.add(glava);
+ball(12.5, CRNA, 0, 0, 0, glava).scale.set(1.1, 1, 1);
+ball(7.5, BIJELA, 0, -4, 9, glava).scale.set(1.05, .85, 1.15);
+ball(5, BIJELA, 0, 3, 9, glava).scale.set(.6, 1.7, .65);
+ball(2.6, 0x2b2524, 0, -2, 17.5, glava);
+ball(2, 0xe8798f, 0, -9, 13, glava).scale.set(1, .5, 1.2);
 for (const s of [-1, 1]) {
-  mesh(new THREE.ConeGeometry(4.5, 9, 4), mat(N), s * 6, 11, 0, glava).rotation.z = -s * .35;
-  ball(2.3, 0x2b8a3e, s * 4, 2, 9.5, glava);
-  ball(1, 0x111111, s * 4, 2, 11.6, glava);
-  for (const k of [-1, 1]) {
-    mesh(new THREE.BoxGeometry(10, .4, .4), mat(0x4a2b12), s * 9, -4 + k * 1.5, 10, glava).rotation.z = s * k * .18;
+  ball(2.4, 0x4a2b12, s * 5.5, 2, 10, glava);
+  ball(1.3, 0x0b0b0b, s * 5.5, 2, 12, glava);
+  ball(.5, 0xffffff, s * 5, 2.8, 13, glava);
+  ball(.8, 0x8a807c, s * 2.5, -3, 16, glava);
+  const uho = mesh(new THREE.ConeGeometry(4.5, 9, 8), mat(CRNA), s * 10, 10, -1, glava);
+  uho.rotation.z = -s;
+  uho.scale.z = .5;
+  for (const z of [8, -13]) {
+    mesh(new THREE.CylinderGeometry(3.6, 3.2, 14, 12), mat(z > 0 ? BIJELA : CRNA), s * 7, 7, z, rea);
+    ball(4.2, BIJELA, s * 7, 2, z + 2, rea).scale.set(1, .6, 1.25);
   }
-  ball(4.5, 0xfff4e6, s * 6, 3, 15, macak);
 }
+mesh(new THREE.TorusGeometry(8.5, 1.6, 8, 24), mat(0xc0392b), 0, 27, 8, rea).rotation.x = Math.PI / 2 - .45;
+ball(2, 0xffc53d, 0, 23, 17, rea);
 const rep = new THREE.Group();
-rep.position.set(0, 10, -15);
-macak.add(rep);
-for (let i = 0; i < 8; i++) ball(4 - i * .2, i > 6 ? 0xfff4e6 : N, 0, i * i * .45, -i * 3, rep);
+rep.position.set(0, 22, -21);
+rea.add(rep);
+for (let i = 0; i < 6; i++) ball(2.8 - i * .3, i > 4 ? BIJELA : CRNA, 0, i * 2.4, -i * 2.2, rep);
 
 // spavaća soba
 pod(-210, 11, 26, 65, laminat(236, 54));
@@ -417,10 +426,10 @@ el.onpointerup = el.onpointercancel = e => {
   razmak = 0;
   if (e.type !== 'pointerup' || pomak >= 8) return;
   zraka.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 }, C);
-  if (!zraka.intersectObject(macak, true).length) return;
+  if (!zraka.intersectObject(rea, true).length) return;
   skok = 1;
   const m = document.getElementById('m');
-  m.textContent = 'Mijau! Nisam ja pojeo!';
+  m.textContent = 'Vau! Pljeskavicu vraćam u utorak!';
   setTimeout(() => { m.textContent = ''; }, 2200);
 };
 el.onwheel = e => { dist = ogranici(dist + e.deltaY); };
@@ -443,9 +452,9 @@ function crtaj(t = 0) {
     const ispred = (pogled === 0 && w.g.userData.kupatilo) || (w.nx * Math.sin(th) + w.nz * Math.cos(th) > .25 && ph > .3);
     w.g.scale.y += ((ispred ? .14 : 1) - w.g.scale.y) * .15;
   }
-  if (!mirno) rep.rotation.z = Math.sin(t / 400) * .45;
+  if (!mirno) rep.rotation.z = Math.sin(t / 160) * .5;
   if (skok > 0) skok = Math.max(0, skok - .025);
-  macak.position.y = Math.sin(skok * Math.PI) * 30;
+  rea.position.y = Math.sin(skok * Math.PI) * 30;
   R.render(S, C);
 }
 crtaj();
