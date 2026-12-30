@@ -91,7 +91,7 @@ function vrataZ(p, x, cy, w, c) {
 vrataX(gore, 315, 40, 66, 0x9c5b2b);
 vrataX(dolje, 165, 365, 58, 0xf6e7c6);
 vrataZ(lijevo, 100, 143, 56, 0xb48ac8);
-vrataZ(desno, 230, 336, 44, 0xffffff);
+vrataZ(desno, 230, 336, 44, 0x9aa57e);
 
 // ogledalo s bakrenim okvirom
 box(9, 62, 32, 0xc7773f, 101, 40, 196, lijevo, { metalness: .8, roughness: .28, emissive: 0x3a1a08 });
@@ -262,14 +262,120 @@ box(3, 14, 2, 0xffd60a, -80, 49, 182);
 // spužva na plakaru
 mesh(new THREE.CylinderGeometry(10, 10, 80, 20), mat(0xf7d774), X(-20), 95, Z(204)).rotation.z = Math.PI / 2;
 
+// kupatilo
+{
+pod(230, 258, 430, 438, tex(5, 5, g => {
+  g.fillStyle = '#86868a'; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#6d6d72'; g.lineWidth = 5; g.strokeRect(0, 0, 256, 256);
+}));
+const siva = 0x77767a, rub = 0xd8d8d8, menta = 0xbfe3d0;
+const zidS = zid(0, -1, [[230, 258, 430, 258]], siva, rub);
+const zidI = zid(1, 0, [[430, 258, 430, 438]], siva, rub);
+const zidJ = zid(0, 1, [[230, 438, 430, 438]], siva, rub);
+const zidZ = zid(-1, 0, [[230, 365, 230, 438]], siva, rub);
+desno.userData.kupatilo = zidZ.userData.kupatilo = true;
+box(1, 84, 56, siva, 234.5, 42, 286, desno);
+box(1, 84, 7, siva, 234.5, 42, 361.5, desno);
+box(192, 18, 1, menta, 330, 46, 262.5, zidS);
+box(1, 18, 172, menta, 425.5, 46, 348, zidI);
+box(192, 18, 1, menta, 330, 46, 433.5, zidJ);
+const valjak = (a, b, h, c, x, y, z, p, o) => mesh(new THREE.CylinderGeometry(a, b, h, 24), mat(c, o), X(x), y, Z(z), p);
+
+// plakar u kupatilu
+const lice = tex(1, 1, g => {
+  g.fillStyle = '#f4efe6'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#b9b2a6';
+  for (let y = 0; y < 256; y += 32) g.fillRect(0, y, 256, 3);
+});
+box(100, 82, 32, 0xe8e2d8, 288, 41, 278);
+for (const [x, y, w, h] of [[263, 56, 48, 48], [313, 56, 48, 48], [288, 26, 98, 10], [263, 11, 48, 18], [313, 11, 48, 18]]) {
+  box(w, h, 2, 0xffffff, x, y, 295, S, { map: lice, roughness: .25 });
+  ball(2, 0xd9dde0, X(w > 50 ? 288 : x < 288 ? 282 : 294), h > 20 ? y - 8 : y, Z(297.5));
+}
+
+// wc s pečatima
+const pecati = tex(1, 1, g => {
+  g.fillStyle = '#f6f4ee'; g.fillRect(0, 0, 256, 256);
+  g.lineWidth = 5;
+  for (let i = 0; i < 22; i++) {
+    g.strokeStyle = i % 4 ? '#55565c' : '#c0392b';
+    const x = i * 89 % 236, y = i * 57 % 236;
+    g.beginPath();
+    if (i % 2) g.arc(x + 10, y + 10, 17, 0, 7); else g.rect(x, y, 40, 24);
+    g.stroke();
+  }
+});
+const wc = new THREE.Group();
+wc.position.set(X(408), 0, Z(282));
+wc.rotation.y = -Math.PI / 4;
+S.add(wc);
+mesh(new THREE.BoxGeometry(32, 22, 13), mat(0xd9b96a), 0, 56, -18, wc);
+mesh(new THREE.CylinderGeometry(2, 2, 34, 8), mat(0xeeeeee), 0, 30, -19, wc);
+mesh(new THREE.CylinderGeometry(13, 8, 22, 24), mat(0xf2f2ee), 0, 11, 4, wc).scale.z = 1.25;
+const daska = mesh(new THREE.TorusGeometry(10, 4, 10, 28), mat(0xffffff, { map: pecati }), 0, 23, 4, wc);
+daska.rotation.x = Math.PI / 2;
+daska.scale.y = 1.25;
+mesh(new THREE.CylinderGeometry(13, 13, 2, 28), mat(0xffffff, { map: pecati }), 0, 38, -11, wc).rotation.x = Math.PI / 2 - .15;
+for (const [x, z] of [[358, 273], [372, 271], [424, 318]]) {
+  valjak(6, 6, 20, 0xbfe0ea, x, 10, z, S, { transparent: true, opacity: .7 });
+  valjak(2.5, 2.5, 4, 0x2a9d8f, x, 22, z);
+}
+
+// lavabo i ogledalo
+box(28, 34, 42, 0xf1ede6, 411, 17, 334);
+box(1, 28, 1, 0x999999, 396.5, 17, 334);
+for (const z of [329, 339]) ball(1.8, 0xb9bec3, X(395.5), 24, Z(z));
+box(36, 7, 48, 0xffffff, 408, 38, 334);
+valjak(13, 9, 3, 0xdfe6ea, 403, 42, 334);
+valjak(1.5, 1.5, 10, 0xc0c6cc, 418, 47, 334);
+box(9, 2, 3, 0xc0c6cc, 414, 52, 334);
+valjak(3, 3, 11, 0xf06595, 420, 47, 317);
+valjak(3, 3, 13, 0xb197fc, 420, 48, 325);
+box(2, 32, 46, 0xe9e4da, 425, 70, 334, zidI);
+box(3, 27, 41, 0x9fc3cf, 424.5, 70, 334, zidI, { metalness: .6, roughness: .15, emissive: 0x1d2b30 });
+box(10, 4, 48, 0xffffff, 421, 90, 334, zidI, { emissive: 0x776644 });
+
+// tuš kabina
+const luk = (r, h, c, y, o, otvoren) => mesh(new THREE.CylinderGeometry(r, r, h, 32, 1, otvoren, Math.PI, Math.PI / 2), mat(c, o), X(426), y, Z(434));
+luk(78, 8, 0x55555a, 4);
+luk(73, 1, 0xf0eeea, 8.5);
+luk(76, 66, 0xcdeaf2, 41, { transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false }, true).castShadow = false;
+luk(77, 4, 0xffffff, 76, { side: THREE.DoubleSide }, true);
+for (const [x, z] of [[350, 434], [372, 380], [426, 356]]) box(3, 68, 3, 0xffffff, x, 42, z);
+valjak(1.6, 1.6, 66, 0x5b5e63, 423, 52, 402);
+box(18, 3, 18, 0x44474c, 411, 86, 402);
+box(5, 13, 9, 0x44474c, 418, 58, 402).rotation.z = -.4;
+mesh(new THREE.TorusGeometry(11, 1.2, 8, 24), mat(0x5b5e63), X(422), 32, Z(402)).rotation.y = Math.PI / 2;
+for (const [y, c] of [[60, 0x74c0fc], [47, 0xff8787], [34, 0xffffff]]) {
+  box(12, 2, 16, 0x222222, 418, y, 424);
+  for (const d of [-4, 4]) valjak(2.6, 2.6, 9, c, 418, y + 5, 424 + d);
+}
+box(6, 24, 18, 0xb8b6b2, 372, 66, 379).rotation.y = -.8;
+
+// veš mašina
+box(50, 52, 46, 0xf4f4f2, 298, 26, 411);
+box(48, 9, 2, 0x202226, 298, 46, 387);
+mesh(new THREE.TorusGeometry(15, 3, 10, 32), mat(0x2b2d31), X(298), 23, Z(387));
+mesh(new THREE.CircleGeometry(13, 32), mat(0x10151c, { roughness: .1, metalness: .5 }), X(298), 23, Z(387)).rotation.y = Math.PI;
+box(8, 4, 1, 0x74c0fc, 288, 46, 385.5, S, { emissive: 0x2266aa });
+ball(3, 0x111111, X(310), 46, Z(385));
+box(34, 18, 28, 0xd8c7ae, 296, 61, 414);
+valjak(13, 11, 5, 0xf3d9c4, 294, 73, 413).rotation.z = .5;
+for (const z of [398, 424]) valjak(6, 6, 9, 0xffffff, 320, 57, z);
+
+// otirač
+box(38, 2, 66, 0x3d3d44, 375, 1, 334);
+}
+
 // kamera i dodir
-let th = 2.35, ph = .7, dist = 580, skok = 0, pomak = 0, razmak = 0;
-let uSobi = true, tx = -285, tz = -83;
+let th = -1.45, ph = .6, dist = 470, skok = 0, pomak = 0, razmak = 0;
+// pogledi: [x, z, udaljenost, kut, natpis na dugmetu]
+const pogledi = [[100, 148, 470, -1.45, 'Cijeli stan'], [-120, 25, 1050, .35, 'Soba'], [-285, -83, 580, 2.35, 'Kupatilo']];
+let pogled = 0, tx = 100, tz = 148;
 document.getElementById('b').onclick = e => {
-  uSobi = !uSobi;
-  dist = uSobi ? 580 : 980;
-  th = uSobi ? 2.35 : .35;
-  e.target.textContent = uSobi ? 'Cijeli stan' : 'Soba';
+  pogled = (pogled + 1) % pogledi.length;
+  [, , dist, th] = pogledi[pogled];
+  e.target.textContent = pogledi[pogled][4];
 };
 const prsti = new Map(), el = R.domElement, zraka = new THREE.Raycaster();
 const ogranici = d => Math.max(260, Math.min(1200, d));
@@ -318,12 +424,12 @@ velicina();
 const mirno = matchMedia('(prefers-reduced-motion:reduce)').matches;
 function crtaj(t = 0) {
   requestAnimationFrame(crtaj);
-  tx += ((uSobi ? -285 : -150) - tx) * .1;
-  tz += ((uSobi ? -83 : 0) - tz) * .1;
+  tx += (pogledi[pogled][0] - tx) * .1;
+  tz += (pogledi[pogled][1] - tz) * .1;
   C.position.set(tx + dist * Math.sin(ph) * Math.sin(th), dist * Math.cos(ph), tz + dist * Math.sin(ph) * Math.cos(th));
   C.lookAt(tx, 10, tz);
   for (const w of zidovi) {
-    const ispred = w.nx * Math.sin(th) + w.nz * Math.cos(th) > .25 && ph > .3;
+    const ispred = (pogled === 0 && w.g.userData.kupatilo) || (w.nx * Math.sin(th) + w.nz * Math.cos(th) > .25 && ph > .3);
     w.g.scale.y += ((ispred ? .14 : 1) - w.g.scale.y) * .15;
   }
   if (!mirno) rep.rotation.z = Math.sin(t / 400) * .45;
