@@ -1,11 +1,20 @@
-# Put razvoja
-1. Temelj projekta
-2. Pravila i priča: likovi, predmeti, sobe
-3. Mozak igre: dijeljenje karata, sumnja, pokazivanje, optužba
-4. Ploča: kocka, kretanje, sobe
-5. Bilježnica detektiva s pomoći za dijete
-6. Botovi: lagani i srednji
-7. Igra na više telefona
-8. 3D izgled
-9. Zvuk i animacije
-10. Obiteljsko testiranje i dotjerivanje
+# Koraci
+- [x] L1 Temelj: folder, test, GitHub
+- [x] L2 Priča: palačinka, namazi, sobe
+- [x] L3 Mozak igre: karte, sumnja, optužba
+- [x] L4 Ekipa: novi likovi, pravila, koraci
+- [ ] L5 Skica stana: korisnik crta na kockastom papiru i slika
+- [ ] L6 Tlocrt: polja, sobe, vrata i prečaci po skici
+- [ ] L7 Crtanje stana: podovi i zidovi, prepoznatljivo bez natpisa
+- [ ] L8 Namještaj: po nekoliko prepoznatljivih stvari u svakoj sobi
+- [ ] L9 Kocke i kretanje po stanu
+- [ ] L10 Sumnja u sobi: selidba lika, tajni prolazi
+- [ ] L11 Karte: vlastiti izgled za likove, namaze i sobe
+- [ ] L12 Stol za igru: potez, pokazivanje karte, optužba
+- [ ] L13 Bilježnica detektiva sa 4 stupca i križićima
+- [ ] L14 Botovi: lagani i srednji
+- [ ] L15 Mrežne sobe na Cloudflareu
+- [ ] L16 Spajanje telefona s ekranom igre
+- [ ] L17 3D izgled
+- [ ] L18 Zvuk i animacije
+- [ ] L19 Obiteljsko testiranje i dotjerivanje
