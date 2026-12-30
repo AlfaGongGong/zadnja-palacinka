@@ -1,4 +1,5 @@
 // 3D ploča. Koordinate su iste kao na skici hodnika.
+import { POLJA, STRANICA } from './polja.mjs';
 const THREE = window.THREE;
 const R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -367,11 +368,21 @@ for (const z of [398, 424]) valjak(6, 6, 9, 0xffffff, 320, 57, z);
 box(38, 2, 66, 0x3d3d44, 375, 1, 334);
 }
 
+// polja za kretanje: tanke linije, zlatna su pred vratima
+for (const { x, y, vrata } of POLJA) {
+  const a = STRANICA;
+  for (const s of [-1, 1]) {
+    box(a, .6, 1.8, 0x8a5a2b, x, .5, y + s * (a / 2 - .9)).castShadow = false;
+    box(1.8, .6, a, 0x8a5a2b, x + s * (a / 2 - .9), .5, y).castShadow = false;
+  }
+  if (vrata) box(a - 4, .4, a - 4, 0xffb000, x, .4, y, S, { transparent: true, opacity: .4 }).castShadow = false;
+}
+
 // kamera i dodir
-let th = -1.45, ph = .6, dist = 470, skok = 0, pomak = 0, razmak = 0;
+let th = .35, ph = .5, dist = 640, skok = 0, pomak = 0, razmak = 0;
 // pogledi: [x, z, udaljenost, kut, natpis na dugmetu]
-const pogledi = [[100, 148, 470, -1.45, 'Cijeli stan'], [-120, 25, 1050, .35, 'Soba'], [-285, -83, 580, 2.35, 'Kupatilo']];
-let pogled = 0, tx = 100, tz = 148;
+const pogledi = [[100, 148, 470, -1.45, 'Cijeli stan'], [-120, 25, 1050, .35, 'Soba'], [-285, -83, 580, 2.35, 'Hodnik'], [0, 2, 640, .35, 'Kupatilo']];
+let pogled = 3, tx = 0, tz = 2;
 document.getElementById('b').onclick = e => {
   pogled = (pogled + 1) % pogledi.length;
   [, , dist, th] = pogledi[pogled];

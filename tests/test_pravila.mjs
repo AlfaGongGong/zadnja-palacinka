@@ -37,3 +37,8 @@ assert.equal(P.naRedu(g).id, 'b');
 P.zavrsi(g, 'b');
 assert.equal(P.naRedu(g).id, 'a');
 console.log('TEST PRAVILA OK');
+
+import { POLJA, VRATA } from '../web/js/polja.mjs';
+assert.equal(POLJA.length, 56);
+assert.equal(POLJA.filter(p => p.vrata).length, Object.keys(VRATA).length);
+console.log('TEST POLJA OK');
